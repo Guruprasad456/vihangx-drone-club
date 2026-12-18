@@ -109,7 +109,7 @@
     chatbot.className = 'vx-chatbot';
     chatbot.dataset.vxChatbot = 'true';
     chatbot.innerHTML = `
-      <button class="vx-chatbot__launcher" type="button" aria-expanded="false" aria-controls="vx-chatbot-panel">
+      <button class="vx-chatbot__launcher" type="button" aria-expanded="false" aria-haspopup="dialog" aria-controls="vx-chatbot-panel">
         <span class="vx-chatbot__launcher-icon" aria-hidden="true">✦</span> Ask VihangX
       </button>
       <section class="vx-chatbot__panel" id="vx-chatbot-panel" role="dialog" aria-label="VihangX assistant" hidden>
@@ -173,7 +173,7 @@
       if (open) window.requestAnimationFrame(() => input.focus());
     };
 
-    launcher.addEventListener('click', () => setOpen(panel.hidden));
+    launcher.addEventListener('click', () => setOpen(true));
     close.addEventListener('click', () => { setOpen(false); launcher.focus(); });
     form.addEventListener('submit', event => { event.preventDefault(); ask(input.value); input.value = ''; input.focus(); });
     chatbot.querySelectorAll('[data-question]').forEach(button => button.addEventListener('click', () => ask(button.dataset.question)));
